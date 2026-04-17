@@ -1,0 +1,26 @@
+{% extends 'tienda/base.html' %}
+
+{% block title %}Lista de Pedidos{% endblock %}
+
+{% block content %}
+    <h1>Lista de Pedidos</h1>
+    <p>
+        <a href="{% url 'tienda:crear_pedido_items' %}" class="btn">Crear nuevo pedido</a>
+    </p>
+    <ul>
+        {% for pedido in pedidos %}
+            <li>
+                <a href="{% url 'tienda:detalle_pedido' pedido.pk %}">
+                    Pedido #{{ pedido.pk }}
+                </a>
+                - Cliente: {{ pedido.cliente.nombre }}
+                - Estado: {{ pedido.estado }}
+                - Fecha: {{ pedido.fecha|date:"d/m/Y" }}
+                - Productos: {{ pedido.productos.count }}
+                - Total: ${{p.total_precio|default:0.00"}}
+            </li>
+        {% empty %}
+            <li>No hay pedidos disponibles.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

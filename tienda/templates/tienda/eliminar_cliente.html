@@ -1,0 +1,13 @@
+{% extends "tienda/base.html" %}
+
+{% block title %}Eliminar: {{ cliente.nombre }}{% endblock %}
+
+{% block content %}
+    <h1>Eliminar Cliente</h1>
+    <p>¿Estás seguro de que quieres eliminar el cliente "{{ cliente.nombre }}"?</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Sí, eliminar</button>
+        <a href="{% url 'tienda:detalle_cliente' cliente.pk %}">Cancelar</a>
+    </form>
+{% endblock %}

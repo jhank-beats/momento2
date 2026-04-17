@@ -1,0 +1,25 @@
+{ % extends "tienda/base.html"%}
+{% block title %}Nuevo pedido{% endblock %}
+{% block content %}
+{h1}Nuevo pedido </h1>
+<form method="post">
+    {% csrf_token %}
+    <fieldset>
+        <legend>Información del pedido</legend>
+        {{ pedido_form.as_p }}
+    </fieldset>
+    <fieldset>
+        <legend>Items</legend>
+        {% for form in formset%}
+            <div class="item>
+                {{ form.as_p }}
+                {% if form.instance.pk %}
+                    <label>{{ form.DELETE}}</label>
+                {% endif %}
+            </div>
+        {% endfor %}
+    </fieldset>
+    <button class="btn" type="submit">Crear pedido</button>
+    <a href="{% url 'tienda:lista_pedidos' %}">Cancelar</a>
+</form>
+{% endblock %}

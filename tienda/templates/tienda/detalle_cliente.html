@@ -1,0 +1,30 @@
+{% extends "tienda/base.html" %}
+{% block title %}Cliente: {{ cliente.nombre }}{% endblock %}
+
+{% block content %}
+    <h1>Cliente: {{ cliente.nombre }}</h1>
+    <p><strong>Email:</strong> {{ cliente.email }}</p>
+    
+    <h2>Pedidos del Cliente</h2>
+    <ul>
+        {% for pedido in cliente.pedidos.all %}
+            <li>
+                <a href="{% url 'tienda:detalle_pedido' pedido.pk %}">
+                    Pedido #{{ pedido.pk }}
+                </a>
+                - Estado: {{ pedido.estado }}
+                - Fecha: {{ pedido.fecha|date:"d/m/Y" }}
+                - Productos: {{ pedido.productos.count }}
+            </li>
+        {% empty %}
+            <li>Este cliente no tiene pedidos.</li>
+        {% endfor %}
+    </ul>
+    
+    <a href="{% url 'tienda:lista_pedidos' %}">Volver a la lista de pedidos</a>
+    <p>
+        <a href="{% url 'tienda:editar_cliente' cliente.pk %}" class="btn primary"> Editar cliente </a>
+        <a href="{% url 'tienda:eliminar_cliente' cliente.pk %}" class="btn delete"> Eliminar cliente </a>
+        
+    </p>
+{% endblock %}

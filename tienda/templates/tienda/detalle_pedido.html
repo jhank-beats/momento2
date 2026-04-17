@@ -1,0 +1,38 @@
+{% extends "tienda/base.html" %}
+{% block title %}Detalle del Pedido{% endblock %}
+
+{% block content %}
+    <h1>Pedido #{{ pedido.id }}</h1>
+    <p><strong>Cliente:</strong> {{ pedido.cliente.nombre }}</p>
+    <p><strong>Estado:</strong> {{ pedido.estado }}</p>
+    <p><strong>Fecha:</strong> {{ pedido.fecha|date:"d/m/Y H:i" }}</p>
+    
+    <h2>Productos en el Pedido</h2>
+    {% if items%}
+        <table class="tabla">
+            <thead>
+                <tr>
+                    <th class="encabezado">Producto</th>
+                    <th class="encabezado">Cantidad</th>
+                    <th class="encabezado">Precio Unitario</th>
+                    <th class="encabezado">Subtotal</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for it in items %}
+                    <tr>
+                        <td>{{ it.producto.nombre }}</td>
+                        <td>{{ it.cantidad }}</td>
+                        <td>${{ it.precio_unitario|floatformat:2 }}</td>
+                        <td>${{ it.inline_total|floatformat:2 }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <p><strong>Total del Pedido:</strong> ${{ total }}</p>
+    {% else %}
+        <p>No hay productos en este pedido.</p>
+    {% endif %}
+    
+    <a href="{% url 'tienda:lista_pedidos' %}">Volver a la lista de pedidos</a>
+{% endblock %}

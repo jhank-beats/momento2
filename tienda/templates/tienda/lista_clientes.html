@@ -1,0 +1,15 @@
+{% extends "tienda/base.html" %}
+
+{% block title %}Lista de Clientes{% endblock %}
+
+{% block content %}
+    <h1>Lista de Clientes</h1>
+    <p><a href="{% url 'tienda:crear_cliente' %}" class="btn primary">Crear Nuevo Cliente</a></p>
+    <ul>
+        {% for cliente in clientes %}
+            <li>
+                <a href="{% url 'tienda:detalle_cliente' pk=cliente.pk %}">{{ cliente.nombre }}</a>
+            </li>
+        {% endfor %}
+    </ul>
+{% endblock %}
