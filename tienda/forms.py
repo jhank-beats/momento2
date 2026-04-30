@@ -39,10 +39,10 @@ class ClienteForm(forms.ModelForm):
             }),
         }
 
-class PedidoSimpleForm(forms.Form):
+class PedidoSimpleForm(forms.ModelForm):
     class Meta:
-        model = Producto
-        fields = ["nombre", "estado"]
+        model = Pedido
+        fields = ["cliente", "estado"]
 
 class PedidoItemsForm(forms.ModelForm):
     class Meta:

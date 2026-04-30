@@ -1,0 +1,24 @@
+{% extends "tienda/base.html" %}
+
+{% block title %}Editar Item de Pedido{% endblock %}
+{% block content %}
+    <h1>Editar Item de Pedido</h1>
+    <form method="post">
+        {% csrf_token %}
+        <fieldset>
+            <legend>Datos del Item</legend>
+            {{ pedido_form.as_p }}
+        </fieldset>
+        <fieldset>
+            <legend>Items</legend>
+            {{ formset.management_form }}
+            {% for form in formset %}
+                <div>
+                    {{ form.as_p }}
+                    {% if form.instance.pk %}
+                        <label> {{ form.DELETE }} >Eliminar item</label>
+                    {% endif %}
+                </div>
+            {% endfor %}
+    </form>
+{% endblock %}

@@ -1,25 +1,30 @@
-{ % extends "tienda/base.html"%}
-{% block title %}Nuevo pedido{% endblock %}
+{% extends "tienda/base.html" %}
+{% block title %} Nuevo Pedido {% endblock %}
 {% block content %}
-{h1}Nuevo pedido </h1>
+<h1>Nuevo Pedido</h1>
 <form method="post">
     {% csrf_token %}
     <fieldset>
-        <legend>Información del pedido</legend>
+        <legend>Datos del Pedido</legend>
         {{ pedido_form.as_p }}
     </fieldset>
+
     <fieldset>
         <legend>Items</legend>
-        {% for form in formset%}
-            <div class="item>
+        {{ formset.management_form }}
+        {{ formset.non_form_errors }}
+        {% for form in formset %}
+            <div class="pedido-item-form">
                 {{ form.as_p }}
                 {% if form.instance.pk %}
-                    <label>{{ form.DELETE}}</label>
+                    <label> {{ form.DELETE }}</label>
                 {% endif %}
             </div>
         {% endfor %}
     </fieldset>
-    <button class="btn" type="submit">Crear pedido</button>
+
+    <button class="btn" type="submit">Guaardar</button>
     <a href="{% url 'tienda:lista_pedidos' %}">Cancelar</a>
+
 </form>
 {% endblock %}
